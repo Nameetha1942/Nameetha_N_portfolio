@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { Briefcase, Calendar, CheckCircle2 } from 'lucide-react';
+import { Calendar, CheckCircle2, Building2 } from 'lucide-react';
+import TiltCard from './TiltCard';
 
 export default function Experience() {
   const experiences = [
@@ -7,112 +8,114 @@ export default function Experience() {
       role: 'AI & Data Science Intern',
       company: 'Besant Technologies',
       timeline: 'January 2026 – May 2026',
+      badge: 'Machine Learning & Analytics',
       points: [
-        'Built predictive machine learning models and Python backend APIs.',
-        'Performed data analysis, wrangling, and metric visualization.',
-        'Developed interactive dashboards and analytics panels for business reporting.',
-        'Collaborated on AI algorithms optimization to speed up prediction response.'
-      ]
+        'Engineered predictive machine learning models and developed Python backend APIs for model inference.',
+        'Conducted exploratory data analysis, data wrangling, and structured statistical metrics reporting.',
+        'Designed interactive analytics panels and visual dashboards to translate complex metrics into business insights.',
+        'Optimized algorithmic prediction latency and pipeline data transformations.',
+      ],
+      tech: ['Python', 'Scikit-Learn', 'Pandas', 'NumPy', 'Flask APIs', 'SQL'],
     },
     {
       role: 'Full-Stack Development Intern',
       company: 'Arka Technologies',
       timeline: 'August 2025 – December 2025',
+      badge: 'MERN Stack & APIs',
       points: [
-        'Developed responsive client user interfaces using React and Tailwind CSS.',
-        'Wrote backend web services and REST endpoints using Node.js & Express.js.',
-        'Implemented secure user session checks and MongoDB database collections.',
-        'Optimized component rendering speeds and integrated client APIs.'
-      ]
-    }
+        'Developed responsive client user interfaces and reusable UI component libraries using React and Tailwind CSS.',
+        'Architected backend REST endpoints and web services utilizing Node.js and Express.js.',
+        'Implemented secure JWT user authentication and structured MongoDB database collections.',
+        'Optimized web performance, client rendering speeds, and API response caching.',
+      ],
+      tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS', 'Postman'],
+    },
   ];
 
-  const lineVariants = {
-    hidden: { scaleY: 0 },
-    visible: {
-      scaleY: 1,
-      transition: { duration: 1.5, ease: [0.16, 1, 0.3, 1] as const }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, x: 30 },
-    visible: {
-      opacity: 1,
-      x: 0,
-      transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const }
-    }
-  };
-
   return (
-    <section id="experience" className="py-24 border-t border-slate-200/50 dark:border-navy-900/50 bg-slate-50/20 dark:bg-navy-950/20">
+    <section id="experience" className="py-28 bg-white/40 dark:bg-navy-950/40 relative overflow-hidden">
+      {/* Cyber Ambient Glow */}
+      <div className="absolute top-1/2 right-1/4 w-80 h-80 bg-electric/5 rounded-full filter blur-[100px] -z-10 pointer-events-none" />
+
       <div className="max-w-6xl mx-auto px-6">
         {/* Section Header */}
-        <div className="mb-16">
-          <span className="text-sm font-mono text-electric tracking-widest uppercase">03. Timeline</span>
+        <div className="mb-16 text-center md:text-left">
+          <span className="text-sm font-mono text-electric tracking-widest uppercase">04. Milestones</span>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2 text-navy-950 dark:text-white">
-            Work Experience
+            Industry Experience
           </h2>
-          <div className="w-12 h-1 bg-electric rounded mt-3"></div>
+          <div className="w-12 h-1 bg-electric rounded mt-3 mx-auto md:mx-0" />
         </div>
 
-        {/* Timeline Wrapper */}
-        <div className="relative max-w-3xl mx-auto pl-8 sm:pl-12">
-          {/* Animated Vertical Line */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-100px' }}
-            variants={lineVariants}
-            className="absolute top-0 left-3.5 w-[2px] h-full bg-slate-200 dark:bg-navy-800 origin-top"
-          />
+        {/* Timeline Container */}
+        <div className="relative max-w-4xl mx-auto pl-6 sm:pl-10">
+          {/* Glowing Vertical Laser Line */}
+          <div className="absolute top-0 left-2.5 sm:left-4 w-[2px] h-full bg-gradient-to-b from-electric via-blue-500 to-purple-500 shadow-[0_0_8px_#00d2ff]" />
 
-          {/* Experience Items */}
-          <div className="flex flex-col gap-12 sm:gap-16">
-            {experiences.map((exp) => (
+          <div className="flex flex-col gap-12">
+            {experiences.map((exp, idx) => (
               <motion.div
                 key={exp.company}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: '-100px' }}
-                variants={itemVariants}
+                initial={{ opacity: 0, x: 25 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: '-80px' }}
+                transition={{ duration: 0.6, delay: idx * 0.15 }}
                 className="relative"
               >
-                {/* Glowing Dot Marker */}
-                <div className="absolute -left-[41px] sm:-left-[57px] top-1.5 w-6 h-6 rounded-full border-2 border-electric bg-white dark:bg-navy-950 flex items-center justify-center z-10 group shadow-lg">
-                  <div className="w-2.5 h-2.5 bg-electric rounded-full group-hover:scale-125 transition-transform"></div>
+                {/* Glowing Node Dot */}
+                <div className="absolute -left-[30px] sm:-left-[39px] top-4 w-7 h-7 rounded-full border-2 border-electric bg-navy-950 flex items-center justify-center z-10 shadow-[0_0_12px_rgba(0,210,255,0.6)]">
+                  <div className="w-2.5 h-2.5 bg-electric rounded-full animate-pulse" />
                 </div>
 
-                {/* Timeline Card */}
-                <div className="p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-navy-800 bg-white dark:bg-navy-900 shadow-md hover:border-electric/30 dark:hover:border-electric/30 transition-all duration-300">
-                  {/* Header info */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-6">
+                {/* 3D Experience Card */}
+                <TiltCard
+                  maxTilt={6}
+                  className="p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-navy-800 bg-white/70 dark:bg-navy-900/60 backdrop-blur-md shadow-lg hover:border-electric/40"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 border-b border-slate-200/60 dark:border-navy-800/80 pb-4">
                     <div>
-                      <h3 className="font-bold text-lg sm:text-xl text-slate-900 dark:text-slate-100">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="text-xs font-mono text-electric bg-electric/10 border border-electric/20 px-2.5 py-0.5 rounded">
+                          {exp.badge}
+                        </span>
+                      </div>
+                      <h3 className="font-extrabold text-xl text-navy-950 dark:text-white">
                         {exp.role}
                       </h3>
-                      <div className="flex items-center gap-1.5 text-electric mt-1 font-medium text-sm">
-                        <Briefcase size={14} />
+                      <div className="flex items-center gap-1.5 text-electric mt-1 text-sm font-semibold">
+                        <Building2 size={15} />
                         <span>{exp.company}</span>
                       </div>
                     </div>
 
-                    <div className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-400 dark:text-slate-500">
-                      <Calendar size={13} />
+                    <div className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-navy-950 px-3 py-1.5 rounded-lg self-start sm:self-auto border border-slate-200 dark:border-navy-800">
+                      <Calendar size={13} className="text-electric" />
                       <span>{exp.timeline}</span>
                     </div>
                   </div>
 
                   {/* Bullet points */}
-                  <ul className="flex flex-col gap-3 list-none">
+                  <ul className="flex flex-col gap-2.5 mb-6 list-none">
                     {exp.points.map((pt, pIdx) => (
-                      <li key={pIdx} className="flex gap-3 items-start text-sm sm:text-base text-slate-650 dark:text-slate-400 font-light">
+                      <li key={pIdx} className="flex gap-3 items-start text-sm text-slate-700 dark:text-slate-300 font-light leading-relaxed">
                         <CheckCircle2 size={16} className="text-electric flex-shrink-0 mt-0.5" />
                         <span>{pt}</span>
                       </li>
                     ))}
                   </ul>
-                </div>
+
+                  {/* Tech stack pills */}
+                  <div className="flex flex-wrap gap-1.5">
+                    {exp.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="text-[11px] font-mono text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-navy-950 px-2.5 py-0.5 rounded border border-slate-200 dark:border-navy-800"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </TiltCard>
               </motion.div>
             ))}
           </div>

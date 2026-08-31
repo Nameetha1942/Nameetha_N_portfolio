@@ -8,6 +8,7 @@
   
   --color-navy-950: #070a13;
   --color-navy-900: #0A0E17;
+  --color-navy-850: #0e1422;
   --color-navy-800: #121824;
   --color-navy-700: #1a233a;
   --color-electric: #00d2ff;
@@ -15,19 +16,46 @@
   --color-electric-hover: #00b4db;
 }
 
+/* Keyframe animations */
+@keyframes scan {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-navy-950);
+  background: #070a13;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-navy-700);
+  background: #1a233a;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-electric);
+  background: #00d2ff;
 }
 
 html {
@@ -47,6 +75,6 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Custom selection */
 ::selection {
-  background-color: var(--color-electric);
-  color: var(--color-navy-950);
+  background-color: #00d2ff;
+  color: #070a13;
 }
